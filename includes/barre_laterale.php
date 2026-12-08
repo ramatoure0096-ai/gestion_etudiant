@@ -24,7 +24,7 @@ $actif = function (string $page) use ($groupes, $current_page): string {
 ?>
 <aside class="sidebar" id="sidebar">
     <a href="dashboard.php" class="sidebar__brand" title="Tableau de bord">
-        <img src="img/logo-arobase.png" alt="Logo INPTIC">
+        <img src="img/logo-arobase.png?v=2" alt="Logo INPTIC">
         <span>
             <strong>INPTIC</strong>
             <small>Gestion des absences</small>
