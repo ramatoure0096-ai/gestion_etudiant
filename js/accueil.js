@@ -97,26 +97,28 @@
         });
     }
 
-    /* ---------- Onglets des formations (clavier compris) ---------- */
-    var tabs = $$('.tab');
-    function activer(tab, focus) {
-        tabs.forEach(function (t) {
-            var actif = t === tab;
-            t.setAttribute('aria-selected', actif);
-            t.tabIndex = actif ? 0 : -1;
-            var p = document.getElementById(t.getAttribute('aria-controls'));
-            p.hidden = !actif;
-            if (actif) { p.classList.remove('is-anim'); void p.offsetWidth; p.classList.add('is-anim'); }
-        });
-        if (focus) tab.focus();
-    }
-    tabs.forEach(function (t, idx) {
-        t.addEventListener('click', function () { activer(t); });
-        t.addEventListener('keydown', function (ev) {
-            var n = null;
-            if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') n = tabs[(idx + 1) % tabs.length];
-            if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') n = tabs[(idx - 1 + tabs.length) % tabs.length];
-            if (n) { ev.preventDefault(); activer(n, true); }
+    /* ---------- Onglets (modules, formations), chaque groupe indépendant, clavier compris ---------- */
+    $$('[role="tablist"]').forEach(function (liste) {
+        var tabs = $$('.tab', liste);
+        function activer(tab, focus) {
+            tabs.forEach(function (t) {
+                var actif = t === tab;
+                t.setAttribute('aria-selected', actif);
+                t.tabIndex = actif ? 0 : -1;
+                var p = document.getElementById(t.getAttribute('aria-controls'));
+                p.hidden = !actif;
+                if (actif) { p.classList.remove('is-anim'); void p.offsetWidth; p.classList.add('is-anim'); }
+            });
+            if (focus) tab.focus();
+        }
+        tabs.forEach(function (t, idx) {
+            t.addEventListener('click', function () { activer(t); });
+            t.addEventListener('keydown', function (ev) {
+                var n = null;
+                if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') n = tabs[(idx + 1) % tabs.length];
+                if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') n = tabs[(idx - 1 + tabs.length) % tabs.length];
+                if (n) { ev.preventDefault(); activer(n, true); }
+            });
         });
     });
 
