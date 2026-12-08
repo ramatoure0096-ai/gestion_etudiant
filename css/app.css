@@ -512,38 +512,43 @@ h3 { font-size: 1.15rem; }
 }
 .auth__aside {
     position: relative; overflow: hidden;
-    background: var(--bg);
-    border-right: 1px solid var(--line);
+    background: #1b1b2e url('../img/login-fond.png') center 30% / cover no-repeat;
+    color: #fff;
     padding: 48px 56px;
     display: flex; flex-direction: column; justify-content: center;
 }
-/* halos très doux aux couleurs du logo */
-.auth__aside::before, .auth__aside::after {
-    content: ''; position: absolute; border-radius: 50%; pointer-events: none; filter: blur(60px);
+/* voile sombre pour garder le texte lisible sur la photo */
+.auth__aside::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(12,12,30,.35) 0%, rgba(12,12,30,.55) 45%, rgba(12,12,30,.88) 100%);
 }
-.auth__aside::before { width: 420px; height: 420px; right: -120px; top: -120px; background: rgba(26,22,207,.10); }
-.auth__aside::after  { width: 360px; height: 360px; left: -120px; bottom: -140px; background: rgba(1,166,232,.12); }
 .auth__inner { position: relative; z-index: 1; }
 .auth__visual {
-    width: 150px; height: 150px; margin-bottom: 30px;
+    display: block; width: max-content;
+    background: #fff; border-radius: 16px;
+    padding: 12px 18px; margin-bottom: 34px;
+    box-shadow: 0 18px 40px -12px rgba(0,0,0,.45);
     animation: flotte 6s ease-in-out infinite;
-    filter: drop-shadow(0 18px 30px rgba(26,22,207,.18));
 }
-@keyframes flotte { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(-3deg); } }
-.auth__aside h2 { color: var(--ink); font-size: 2.7rem; max-width: 460px; }
-.auth__aside h2 em { font-style: normal; color: var(--brand); }
-.auth__aside p { color: var(--muted); max-width: 430px; margin-top: 14px; font-size: .95rem; }
+.auth__visual img { display: block; width: 230px; height: auto; }
+@keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.auth__aside .eyebrow { color: rgba(255,255,255,.85); }
+.auth__aside .eyebrow::before { background: #fff; }
+.auth__aside h2 { color: #fff; font-size: 2.7rem; max-width: 460px; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.auth__aside h2 em { font-style: normal; color: #8FD9FF; }
+.auth__aside p { color: rgba(255,255,255,.82); max-width: 430px; margin-top: 14px; font-size: .95rem; }
 .auth__points { list-style: none; margin-top: 30px; display: grid; gap: 10px; max-width: 430px; }
 .auth__points li {
     display: flex; align-items: center; gap: 12px;
     padding: 10px 14px; border-radius: 12px;
-    background: rgba(255,255,255,.7); border: 1px solid var(--line);
-    color: var(--ink); font-weight: 600; font-size: .9rem;
-    transition: transform .2s, border-color .2s, box-shadow .2s;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: #fff; font-weight: 600; font-size: .9rem;
+    transition: transform .2s, background .2s;
 }
-.auth__points li:hover { transform: translateX(6px); border-color: var(--brand-100); box-shadow: var(--shadow-sm, 0 4px 14px rgba(18,18,43,.06)); }
-.auth__points i { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--brand-50); color: var(--brand); font-size: .85rem; flex-shrink: 0; }
-.auth__copy { position: absolute; left: 56px; bottom: 32px; z-index: 1; font-size: .78rem; color: var(--muted); }
+.auth__points li:hover { transform: translateX(6px); background: rgba(255,255,255,.2); }
+.auth__points i { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: #fff; color: var(--brand); font-size: .85rem; flex-shrink: 0; }
+.auth__copy { position: absolute; left: 56px; bottom: 32px; z-index: 1; font-size: .78rem; color: rgba(255,255,255,.6); }
 
 .auth__main { display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
 .auth__form { width: 100%; max-width: 380px; }

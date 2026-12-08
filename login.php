@@ -27,7 +27,9 @@ $erreur = isset($_GET['error']) ? ($erreurs[$_GET['error']] ?? $erreurs['identif
 <div class="auth">
     <aside class="auth__aside">
         <div class="auth__inner">
-            <img src="img/logo-arobase.png?v=2" alt="" class="auth__visual">
+            <div class="auth__visual">
+                <img src="img/logo-inptic.png" alt="INPTIC — Institut National de la Poste, des Technologies de l'Information et de la Communication">
+            </div>
             <span class="eyebrow">Espace administration</span>
             <h2>Le suivi de l'assiduité, <em>clair</em> et à jour.</h2>
             <p>Saisissez les absences, suivez chaque filière et repérez les étudiants en difficulté avant qu'il ne soit trop tard.</p>
