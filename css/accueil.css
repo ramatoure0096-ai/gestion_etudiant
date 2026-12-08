@@ -258,10 +258,10 @@
 .screen__bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.2); }
 .screen__bar i:nth-child(1) { background: #FF5F57; } .screen__bar i:nth-child(2) { background: #FEBC2E; } .screen__bar i:nth-child(3) { background: #28C840; }
 .screen__body { border-radius: 12px; background: var(--bg); display: grid; grid-template-columns: 120px 1fr; overflow: hidden; min-height: 330px; }
-.screen__side { background: var(--brand-800); padding: 14px 10px; display: grid; align-content: start; gap: 8px; }
-.screen__side span { height: 9px; border-radius: 5px; background: rgba(255,255,255,.15); }
-.screen__side span.on { background: var(--yellow); width: 80%; }
-.screen__side .lg { height: 36px; background: #fff; border-radius: 8px; margin-bottom: 8px; }
+.screen__side { background: #fff; border-right: 1px solid var(--line); padding: 14px 10px; display: grid; align-content: start; gap: 8px; }
+.screen__side span { height: 9px; border-radius: 5px; background: #E8E8F2; }
+.screen__side span.on { background: var(--brand); width: 80%; }
+.screen__side .lg { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 8px; }
 .screen__main { padding: 16px; display: grid; gap: 12px; align-content: start; }
 .screen__kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .screen__kpis div { background: #fff; border-radius: 10px; padding: 10px; border-bottom: 3px solid var(--brand); }

@@ -6,7 +6,8 @@
     <title>INPTIC · Institut National de la Poste, des TIC — Libreville</title>
     <meta name="description" content="INPTIC : établissement public d'enseignement supérieur à Libreville (Gabon), formant aux métiers des réseaux et télécoms, du génie informatique, du digital et de l'audiovisuel.">
     <meta name="theme-color" content="#08074A">
-    <link rel="icon" href="img/logo-inptic.png">
+    <link rel="icon" type="image/png" href="img/logo-arobase.png">
+    <link rel="apple-touch-icon" href="img/logo-arobase.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -296,7 +297,7 @@
             <div class="screen">
                 <div class="screen__bar"><i></i><i></i><i></i></div>
                 <div class="screen__body">
-                    <div class="screen__side"><div class="lg"></div><span class="on"></span><span></span><span></span><span style="width:70%"></span><span></span></div>
+                    <div class="screen__side"><img class="lg" src="img/logo-arobase.png" alt=""><span class="on"></span><span></span><span></span><span style="width:70%"></span><span></span></div>
                     <div class="screen__main">
                         <div class="screen__kpis">
                             <div><b>156</b><small>Étudiants</small></div>
