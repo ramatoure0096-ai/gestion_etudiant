@@ -92,14 +92,6 @@
     <a href="#chiffres" class="scroll-hint" aria-label="Défiler"><span></span>Défiler</a>
 </header>
 
-<!-- ═════════════ BANDEAU DÉFILANT ═════════════ -->
-<div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-        <?php $domaines = ['Intelligence artificielle', 'Cybersécurité', 'Réseaux & télécoms', 'Développement logiciel', 'Data', 'Cloud computing', 'Audiovisuel', 'Marketing digital', 'E-commerce', 'Transformation numérique'];
-        for ($k = 0; $k < 2; $k++) foreach ($domaines as $d) echo '<span>' . htmlspecialchars($d) . '</span>'; ?>
-    </div>
-</div>
-
 <!-- ═════════════ CHIFFRES ═════════════ -->
 <section class="sec" id="chiffres">
     <div class="wrap">
