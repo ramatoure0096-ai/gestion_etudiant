@@ -103,238 +103,201 @@ foreach ($raw_classe as $row) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard | INPTIC</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        :root { --bg: #f1f5f9; --card: #ffffff; --accent: #0ea5e9; --danger: #ef4444; --edit: #10b981; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
-        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; margin: 0; display: flex; }
-        
-        .sidebar-wrapper { width: 260px; position: fixed; height: 100vh; }
-        .main-content { margin-left: 260px; width: calc(100% - 260px); padding: 40px; }
+<?php
+$toutes_filieres = $is_super ? $pdo->query("SELECT nom FROM filieres ORDER BY nom")->fetchAll(PDO::FETCH_COLUMN) : [];
+$total_abs_statut = $nb_just + $nb_nj;
+$taux_just = $total_abs_statut > 0 ? round($nb_just / $total_abs_statut * 100) : 0;
 
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px; }
-        .stat-card { background: var(--card); padding: 25px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-        .stat-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; font-weight: bold; }
-        .stat-value { display: block; font-size: 2.5rem; font-weight: 800; margin-top: 10px; }
+$page_title     = 'Tableau de bord';
+$page_section   = 'Vue d\'ensemble';
+$print_title    = 'Rapport statistique';
+$print_subtitle = html_entity_decode($titre_dashboard);
+$extra_head     = '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>';
+include __DIR__ . '/includes/header.php';
+?>
 
-        .alert-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 20px; margin-bottom: 30px; }
-        .alert-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #fff5f5; border-radius: 8px; margin-bottom: 8px; border: 1px solid #fee2e2; }
-        
-        .table-card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-        table { width: 100%; border-collapse: collapse; }
-        th { background: #f8fafc; padding: 15px; text-align: left; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; border-bottom: 2px solid var(--border); }
-        td { padding: 15px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text); }
-        
-        .hour-tag { font-family: monospace; font-weight: bold; color: var(--accent); border: 1px solid rgba(14,165,233,0.3); padding: 4px 8px; border-radius: 4px; background: #e0f2fe; }
-        .btn-view { color: var(--accent); text-decoration: none; border: 1px solid var(--accent); padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; }
-        .btn-view:hover { background: var(--accent); color: white; }
-
-        .charts-section { margin-top: 40px; }
-        .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
-        .chart-card { background: var(--card); border-radius: 12px; padding: 25px; border: 1px solid var(--border); text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-        .chart-card h3 { margin-top: 0; color: var(--muted); font-size: 0.9rem; text-transform: uppercase; }
-        .chart-card canvas { max-height: 280px; }
-        .btn-print { background: var(--accent); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; }
-        .btn-print:hover { background: #0284c7; }
-
-        h1, h3 { color: var(--text); }
-
-        @media print {
-            .sidebar-wrapper { display: none !important; }
-            .main-content { margin-left: 0 !important; width: 100% !important; padding: 0 !important; }
-            body { background: white; color: #1e293b; }
-            .stat-card, .chart-card, .table-card, .alert-box { border: 1px solid #ccc; background: white; box-shadow: none; break-inside: avoid; margin-bottom: 15px; padding: 15px; }
-            .btn-print, .btn-view, .filter-section, .no-print { display: none !important; }
-            .charts-grid { display: flex; flex-wrap: wrap; gap: 15px; }
-            .chart-card { flex: 1 1 calc(50% - 15px); page-break-inside: avoid; }
-            header { display: none !important; }
-            .print-header { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #ccc; padding-bottom: 10px; }
-            .print-header h2 { margin: 0; font-size: 1.5rem; text-transform: uppercase; }
-            .print-header p { margin: 5px 0 0; color: #64748b; }
-        }
-        .print-header { display: none; }
-    </style>
-</head>
-<body>
-    <div class="sidebar-wrapper">
-        <?php include 'includes/barre_laterale.php'; ?>
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Tableau de bord</span>
+        <h1><?= $titre_dashboard ?></h1>
+        <p>Suivi de l'assiduité en temps réel.</p>
     </div>
-
-    <main class="main-content">
-        <div class="print-header">
-            <h2>Rapport Statistique Global</h2>
-            <p><?= $titre_dashboard ?></p>
-        </div>
-
-        <header style="margin-bottom: 20px;" class="no-print">
-            <h1>Dashboard INPTIC</h1>
-            <p style="color:#64748b;"><?= $titre_dashboard ?></p>
-        </header>
-
+    <div class="page-head__actions">
         <?php if ($is_super): ?>
-        <form class="filter-section no-print" method="GET" style="margin-bottom: 30px; display: flex; align-items: center;">
-            <label for="filiereFilterTop" style="font-weight: bold; margin-right: 15px;">Filtrer le dashboard par filière :</label>
-            <select name="filiere" id="filiereFilterTop" onchange="this.form.submit()" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff; min-width: 250px;">
-                <option value="">Toutes les filières (Vue globale)</option>
-                <?php 
-                $toutes_filieres = $pdo->query("SELECT nom FROM filieres ORDER BY nom")->fetchAll(PDO::FETCH_COLUMN);
-                foreach($toutes_filieres as $f): 
-                ?>
-                    <option value="<?= htmlspecialchars($f) ?>" <?= $filiere_filtre === $f ? 'selected' : '' ?>><?= htmlspecialchars($f) ?></option>
+        <form method="GET" class="no-print">
+            <select name="filiere" class="select" onchange="this.form.submit()" aria-label="Filtrer par filière" style="min-width:240px">
+                <option value="">Toutes les filières</option>
+                <?php foreach ($toutes_filieres as $f): ?>
+                    <option value="<?= e($f) ?>" <?= $filiere_filtre === $f ? 'selected' : '' ?>><?= e($f) ?></option>
                 <?php endforeach; ?>
             </select>
         </form>
         <?php endif; ?>
+        <button class="btn btn--ghost" onclick="window.print()"><i class="fas fa-print"></i> Imprimer</button>
+    </div>
+</div>
 
-        <div class="stats-grid">
-            <div class="stat-card">
-                <span class="stat-label">Étudiants</span>
-                <span class="stat-value" style="color: var(--accent);"><?= $total_etudiants ?></span>
+<div class="grid grid--3">
+    <div class="card stat stat--brand">
+        <span class="stat__label">Étudiants inscrits</span>
+        <span class="stat__icon"><i class="fas fa-user-graduate"></i></span>
+        <span class="stat__value"><?= (int)$total_etudiants ?></span>
+        <div class="stat__hint"><?= (int)$total_absences ?> absence(s) enregistrée(s)</div>
+    </div>
+    <div class="card stat stat--red">
+        <span class="stat__label">Non justifiées</span>
+        <span class="stat__icon"><i class="fas fa-circle-exclamation"></i></span>
+        <span class="stat__value"><?= (int)$nb_nj ?></span>
+        <div class="stat__hint"><?= count($alertes) ?> étudiant(s) au-delà de 15h</div>
+    </div>
+    <div class="card stat stat--green">
+        <span class="stat__label">Justifiées</span>
+        <span class="stat__icon"><i class="fas fa-circle-check"></i></span>
+        <span class="stat__value"><?= (int)$nb_just ?></span>
+        <div class="stat__hint"><?= $taux_just ?> % des absences</div>
+    </div>
+</div>
+
+<?php if ($alertes): ?>
+<div class="card critical section">
+    <div class="card__head">
+        <h2><i class="fas fa-triangle-exclamation"></i> Alertes critiques</h2>
+        <small>15 heures non justifiées ou plus</small>
+    </div>
+    <ul class="critical-list">
+        <?php foreach ($alertes as $al): $pct = min(100, $al['total_hrs'] / 30 * 100); ?>
+        <li>
+            <div class="avatar" style="background:var(--red-50);color:var(--red)"><?= e(initiales($al['nom'], $al['prenom'])) ?></div>
+            <div class="grow">
+                <div class="cell-person__name"><b><?= e($al['nom']) ?></b> <?= e($al['prenom']) ?></div>
+                <div class="cell-person__meta"><?= e($al['filiere'] ?? 'Sans filière') ?></div>
             </div>
-            <div class="stat-card">
-                <span class="stat-label">Absences NJ</span>
-                <span class="stat-value" style="color: var(--danger);"><?= $nb_nj ?></span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Justifiées</span>
-                <span class="stat-value" style="color: var(--edit);"><?= $nb_just ?></span>
-            </div>
+            <div class="meter" title="<?= number_format($al['total_hrs'], 1, ',', '') ?>h sur 30h"><span style="width:<?= $pct ?>%"></span></div>
+            <?= heures($al['total_hrs']) ?>
+            <a href="profil_etudiant.php?id=<?= (int)$al['id'] ?>" class="btn btn--ghost btn--sm no-print">Voir le dossier</a>
+        </li>
+        <?php endforeach; ?>
+    </ul>
+</div>
+<?php endif; ?>
+
+<div class="grid grid--2 section">
+    <div class="card chart-card">
+        <div class="card__head"><h3>Absences par filière</h3></div>
+        <div class="card__body">
+            <?php if ($stats_filiere): ?>
+                <div class="chart-box"><canvas id="filiereChart"></canvas></div>
+            <?php else: ?>
+                <div class="empty"><i class="fas fa-chart-pie"></i>Pas encore de données.</div>
+            <?php endif; ?>
         </div>
-
-        <?php if ($alertes): ?>
-        <div class="alert-box">
-            <h2 style="color: var(--danger); font-size: 1.1rem; margin-top: 0; margin-bottom: 20px;">Alertes Critiques (≥ 15h NJ)</h2>
-            <?php foreach($alertes as $e): ?>
-            <div class="alert-item">
-                <div>
-                    <div style="font-weight: bold;"><?= htmlspecialchars(strtoupper($e['nom'])) ?> <?= htmlspecialchars($e['prenom']) ?></div>
-                    <small style="color:#64748b;"><?= htmlspecialchars($e['filiere']) ?></small>
-                </div>
-                <div style="display: flex; align-items: center; gap: 20px;">
-                    <span style="color:var(--danger); font-weight:bold;"><?= number_format($e['total_hrs'], 1) ?>h</span>
-                    <a href="profil_etudiant.php?id=<?= $e['id'] ?>" class="btn-view">DOSSIER</a>
-                </div>
-            </div>
-            <?php endforeach; ?>
+    </div>
+    <div class="card chart-card">
+        <div class="card__head"><h3>Justifiées / non justifiées</h3></div>
+        <div class="card__body">
+            <?php if ($total_abs_statut): ?>
+                <div class="chart-box"><canvas id="statutChart"></canvas></div>
+            <?php else: ?>
+                <div class="empty"><i class="fas fa-chart-pie"></i>Pas encore de données.</div>
+            <?php endif; ?>
         </div>
-        <?php endif; ?>
+    </div>
+</div>
 
-        <h3 style="margin-bottom: 15px;">Dernières activités</h3>
-        <div class="table-card">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Étudiant</th>
-                        <th>Volume</th>
-                        <th>Statut</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach($dernieres as $d): ?>
-                    <tr>
-                        <td><?= date('d/m/Y', strtotime($d['date_absence'])) ?></td>
-                        <td><b><?= htmlspecialchars($d['nom']) ?></b> <?= htmlspecialchars($d['prenom']) ?></td>
-                        <td><span class="hour-tag"><?= $d['heures_absence'] ?>h</span></td>
-                        <td>
-                            <span style="color: <?= $d['statut'] == 'justifiee' ? 'var(--edit)' : 'var(--danger)' ?>;">
-                                <?= ucfirst($d['statut']) ?>
-                            </span>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-        </div>
+<?php if ($stats_classe): ?>
+<div class="card section">
+    <div class="card__head">
+        <h3>Absences par classe</h3>
+        <small>Nombre d'absences, par statut</small>
+    </div>
+    <div class="card__body">
+        <div class="chart-box chart-box--wide" style="height:<?= max(220, count($stats_classe) * 46 + 60) ?>px"><canvas id="classeChart"></canvas></div>
+    </div>
+</div>
+<?php endif; ?>
 
-        <!-- Section Graphiques Circulaires -->
-        <div class="charts-section">
-            <h3 style="margin-bottom: 20px;"><i class="fas fa-chart-pie" style="color:var(--accent);"></i> Statistiques visuelles</h3>
-            
-            <div class="filter-section" style="margin-bottom: 20px;">
-                <label for="classeFilter" style="font-weight: bold; margin-right: 10px;">Filtrer les graphes par classe :</label>
-                <select id="classeFilter" style="padding: 8px; border-radius: 6px; border: 1px solid var(--border);">
-                    <option value="all">Toutes les classes</option>
-                    <?php foreach(array_keys($stats_classe) as $classe): ?>
-                        <option value="<?= md5($classe) ?>"><?= htmlspecialchars($classe) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-
-            <div class="charts-grid">
-                <div class="chart-card">
-                    <h3>Absences par filière</h3>
-                    <canvas id="filiereChart"></canvas>
-                </div>
-                <div class="chart-card">
-                    <h3>Justifiées vs Non Justifiées (global)</h3>
-                    <canvas id="statutChart"></canvas>
-                </div>
-            </div>
-            <div class="charts-grid">
-                <?php foreach($stats_classe as $classe => $data): ?>
-                <div class="chart-card class-chart" data-class="<?= md5($classe) ?>">
-                    <h3><?= htmlspecialchars($classe) ?></h3>
-                    <canvas id="classe_<?= md5($classe) ?>"></canvas>
-                </div>
+<div class="card section">
+    <div class="card__head">
+        <h3>Dernières absences</h3>
+        <a href="absences.php" class="btn btn--ghost btn--sm no-print">Tout le registre <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr><th>Date</th><th>Étudiant</th><th>Volume</th><th class="right">Statut</th></tr>
+            </thead>
+            <tbody>
+                <?php foreach ($dernieres as $d): ?>
+                <tr>
+                    <td class="num"><?= date_fr($d['date_absence']) ?></td>
+                    <td>
+                        <div class="cell-person">
+                            <div class="avatar"><?= e(initiales($d['nom'], $d['prenom'])) ?></div>
+                            <div class="cell-person__name"><b><?= e($d['nom']) ?></b> <?= e($d['prenom']) ?></div>
+                        </div>
+                    </td>
+                    <td><?= heures($d['heures_absence']) ?></td>
+                    <td class="right"><?= badge_statut($d['statut']) ?></td>
+                </tr>
                 <?php endforeach; ?>
-            </div>
-            <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Imprimer les statistiques</button>
-        </div>
-    </main>
+                <?php if (!$dernieres): ?>
+                <tr><td colspan="4"><div class="empty"><i class="fas fa-inbox"></i>Aucune absence enregistrée.</div></td></tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
 
+<?php ob_start(); ?>
 <script>
-// Couleurs
-const palette = ['#38bdf8','#f87171','#4ade80','#facc15','#a78bfa','#fb923c','#2dd4bf','#e879f9'];
+Chart.defaults.font.family = "'Manrope', sans-serif";
+Chart.defaults.color = '#6B6B8A';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.boxWidth = 8;
 
-// 1. Graphique par filière
-const filiereLabels = <?= json_encode(array_column($stats_filiere, 'filiere')) ?>;
-const filiereData = <?= json_encode(array_map('intval', array_column($stats_filiere, 'nb'))) ?>;
-new Chart(document.getElementById('filiereChart'), {
-    type: 'doughnut',
-    data: { labels: filiereLabels, datasets: [{ data: filiereData, backgroundColor: palette }] },
-    options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#475569' } } } }
-});
+const C = { brand:'#1A16CF', green:'#008B44', red:'#D92D20', yellow:'#E3CF00', cyan:'#01A6E8', violet:'#7A78E6', navy:'#0C0A66', teal:'#0E9384' };
+const palette = [C.brand, C.green, C.yellow, C.cyan, C.violet, C.navy, C.teal, C.red];
+const donut = { cutout: '66%', responsive: true, maintainAspectRatio: true,
+                plugins: { legend: { position: 'bottom' } },
+                elements: { arc: { borderWidth: 3, borderColor: '#fff' } } };
 
-// 2. Graphique statut global
-new Chart(document.getElementById('statutChart'), {
-    type: 'doughnut',
-    data: {
-        labels: ['Justifiées', 'Non Justifiées'],
-        datasets: [{ data: [<?= $nb_just ?>, <?= $nb_nj ?>], backgroundColor: ['#4ade80', '#f87171'] }]
-    },
-    options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#475569' } } } }
-});
-
-// 3. Graphique par classe
-<?php foreach($stats_classe as $classe => $data): ?>
-new Chart(document.getElementById('classe_<?= md5($classe) ?>'), {
+const elFil = document.getElementById('filiereChart');
+if (elFil) new Chart(elFil, {
     type: 'doughnut',
     data: {
-        labels: ['Justifiées', 'Non Justifiées'],
-        datasets: [{ data: [<?= $data['justifiee'] ?>, <?= $data['non_justifiee'] ?>], backgroundColor: ['#4ade80', '#f87171'] }]
+        labels: <?= json_encode(array_map(fn($r) => $r['filiere'] ?? 'Sans filière', $stats_filiere)) ?>,
+        datasets: [{ data: <?= json_encode(array_map('intval', array_column($stats_filiere, 'nb'))) ?>, backgroundColor: palette }]
     },
-    options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#475569' } } } }
+    options: donut
 });
-<?php endforeach; ?>
 
-// Logique de filtrage par classe
-document.getElementById('classeFilter').addEventListener('change', function() {
-    const selected = this.value;
-    const cards = document.querySelectorAll('.class-chart');
-    cards.forEach(card => {
-        if (selected === 'all' || card.getAttribute('data-class') === selected) {
-            card.style.display = 'block';
-        } else {
-            card.style.display = 'none';
-        }
-    });
+const elSt = document.getElementById('statutChart');
+if (elSt) new Chart(elSt, {
+    type: 'doughnut',
+    data: { labels: ['Justifiées', 'Non justifiées'],
+            datasets: [{ data: [<?= (int)$nb_just ?>, <?= (int)$nb_nj ?>], backgroundColor: [C.green, C.red] }] },
+    options: donut
+});
+
+const elCl = document.getElementById('classeChart');
+if (elCl) new Chart(elCl, {
+    type: 'bar',
+    data: {
+        labels: <?= json_encode(array_keys($stats_classe)) ?>,
+        datasets: [
+            { label: 'Justifiées', data: <?= json_encode(array_column(array_values($stats_classe), 'justifiee')) ?>, backgroundColor: C.green, borderRadius: 4 },
+            { label: 'Non justifiées', data: <?= json_encode(array_column(array_values($stats_classe), 'non_justifiee')) ?>, backgroundColor: C.red, borderRadius: 4 }
+        ]
+    },
+    options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', align: 'end' } },
+        scales: {
+            x: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#EFEFF6' }, border: { display: false } },
+            y: { stacked: true, grid: { display: false }, border: { display: false } }
+        },
+        datasets: { bar: { barThickness: 18 } }
+    }
 });
 </script>
-</body>
-</html>
+<?php $extra_scripts = ob_get_clean(); include __DIR__ . '/includes/footer.php'; ?>

@@ -1,162 +1,66 @@
 <?php
+// Barre latérale de l'espace administration (incluse par includes/header.php).
 if (session_status() === PHP_SESSION_NONE) { session_start(); }
-$current_page = basename($_SERVER['PHP_SELF']);
+require_once __DIR__ . '/helpers.php';
+
+$current_page   = basename($_SERVER['PHP_SELF']);
 $admin_username = $_SESSION['admin_username'] ?? 'Admin';
+$admin_est_sg   = ($_SESSION['admin_role'] ?? '') === 'super_admin';
+$admin_role_lib = $admin_est_sg
+    ? 'Surveillant général'
+    : 'Admin · ' . ($_SESSION['admin_filiere_nom'] ?? 'Filière');
+
+// Pages "enfants" rattachées à une entrée du menu
+$groupes = [
+    'dashboard.php'        => ['dashboard.php'],
+    'etudiants.php'        => ['etudiants.php', 'profil_etudiant.php', 'modifier_etudiant.php'],
+    'ajouter_etudiant.php' => ['ajouter_etudiant.php'],
+    'absences.php'         => ['absences.php', 'modifier_absence.php'],
+    'marquer_absences.php' => ['marquer_absences.php'],
+];
+$actif = function (string $page) use ($groupes, $current_page): string {
+    return in_array($current_page, $groupes[$page] ?? [$page], true) ? ' is-active' : '';
+};
 ?>
+<aside class="sidebar" id="sidebar">
+    <div class="tricolore"></div>
 
-<!-- On injecte une petite correction globale pour le layout -->
-<style>
-    body {
-        margin: 0;
-        padding: 0;
-        display: flex;
-    }
-    .main-content {
-        flex: 1;
-        margin-left: 260px;
-        min-height: 100vh;
-        background: #f1f5f9;
-    }
-</style>
+    <a href="dashboard.php" class="sidebar__brand" title="Tableau de bord">
+        <img src="img/logo-inptic.png" alt="INPTIC — Institut National de la Poste, des Technologies de l'Information et de la Communication">
+    </a>
+    <div class="sidebar__app">Gestion des absences</div>
 
-<aside class="sidebar">
-    <!-- Logo INPTIC -->
-    <div class="sidebar-logo">
-        <div class="logo-badge">
-            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="13" cy="13" r="10" stroke="white" stroke-width="1.5"/>
-                <path d="M13 3V23M3 13H23" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-                <rect x="10" y="10" width="6" height="6" rx="1" fill="#38bdf8"/>
-            </svg>
-        </div>
-        <div class="logo-text">
-            <span class="logo-acronym">INPTIC</span>
-            <span class="logo-fullname">Gestion Absences</span>
-        </div>
-    </div>
-
-    <!-- Infos Profil -->
-    <div class="sidebar-user">
-        <div class="user-avatar">
-            <?php echo strtoupper(substr($admin_username, 0, 1)); ?>
-        </div>
-        <div class="user-info">
-            <span class="user-name"><?php echo htmlspecialchars($admin_username); ?></span>
-            <span class="user-role">En ligne</span>
-        </div>
-    </div>
-
-    <!-- Liens de Navigation -->
-    <nav class="sidebar-nav">
-        <span class="nav-section-label">Menu Principal</span>
-
-        <a href="dashboard.php" class="nav-link <?php echo $current_page === 'dashboard.php' ? 'active' : ''; ?>">
-            <i class="fas fa-th-large"></i> Dashboard
+    <nav class="sidebar__nav">
+        <span class="nav-label">Vue d'ensemble</span>
+        <a href="dashboard.php" class="nav-link<?= $actif('dashboard.php') ?>">
+            <i class="fas fa-chart-simple"></i> Tableau de bord
         </a>
 
-        <a href="ajouter_etudiant.php" class="nav-link <?php echo $current_page === 'ajouter_etudiant.php' ? 'active' : ''; ?>">
-            <i class="fas fa-plus-circle"></i> Ajouter Étudiant
+        <span class="nav-label">Étudiants</span>
+        <a href="etudiants.php" class="nav-link<?= $actif('etudiants.php') ?>">
+            <i class="fas fa-user-graduate"></i> Liste des étudiants
+        </a>
+        <a href="ajouter_etudiant.php" class="nav-link<?= $actif('ajouter_etudiant.php') ?>">
+            <i class="fas fa-user-plus"></i> Inscrire un étudiant
         </a>
 
-        <a href="marquer_absences.php" class="nav-link <?php echo $current_page === 'marquer_absences.php' ? 'active' : ''; ?>">
-            <i class="fas fa-check-square"></i> Marquer Absence
+        <span class="nav-label">Absences</span>
+        <a href="marquer_absences.php" class="nav-link<?= $actif('marquer_absences.php') ?>">
+            <i class="fas fa-calendar-plus"></i> Saisir une absence
         </a>
-
-        <a href="absences.php" class="nav-link <?php echo $current_page === 'absences.php' ? 'active' : ''; ?>">
-            <i class="fas fa-list"></i> Liste Absences
+        <a href="absences.php" class="nav-link<?= $actif('absences.php') ?>">
+            <i class="fas fa-clipboard-list"></i> Registre des absences
         </a>
-
-        <a href="etudiants.php" class="nav-link <?php echo $current_page === 'etudiants.php' ? 'active' : ''; ?>">
-            <i class="fas fa-users"></i> Liste Étudiants
-        </a>
-
-        <div class="nav-divider"></div>
-
-        
     </nav>
 
-    <!-- Footer Logout -->
-    <div class="sidebar-footer">
-        <a href="logout.php" class="logout-btn">
-            <i class="fas fa-power-off"></i> Déconnexion
-        </a>
+    <div class="sidebar__foot">
+        <div class="user-card">
+            <div class="avatar"><?= e(mb_strtoupper(mb_substr($admin_username, 0, 1))) ?></div>
+            <div>
+                <div class="user-card__name"><?= e($admin_username) ?></div>
+                <div class="user-card__role"><?= e($admin_role_lib) ?></div>
+            </div>
+        </div>
+        <a href="logout.php" class="logout"><i class="fas fa-arrow-right-from-bracket"></i> Se déconnecter</a>
     </div>
 </aside>
-
-<style>
-.sidebar {
-    width: 260px;
-    height: 100vh;
-    background: #ffffff;
-    border-right: 1px solid #e2e8f0;
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    left: 0;
-}
-
-.sidebar-logo {
-    padding: 25px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.logo-badge {
-    width: 35px; height: 35px;
-    background: #0ea5e9;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-}
-
-.logo-acronym { color: #1e293b; font-weight: 800; font-size: 1.1rem; display: block; }
-.logo-fullname { color: #64748b; font-size: 0.65rem; text-transform: uppercase; }
-
-.sidebar-user {
-    padding: 15px 25px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.user-avatar {
-    width: 32px; height: 32px;
-    background: #0ea5e9;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: bold; color: white;
-}
-
-.user-name { color: #1e293b; font-size: 0.85rem; font-weight: 600; display: block; }
-.user-role { color: #22c55e; font-size: 0.7rem; }
-
-.sidebar-nav { flex: 1; padding: 20px 15px; }
-.nav-section-label { color: #94a3b8; font-size: 0.7rem; text-transform: uppercase; padding: 0 10px 10px; display: block; }
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 15px;
-    color: #475569;
-    text-decoration: none;
-    font-size: 0.9rem;
-    border-radius: 8px;
-    transition: 0.2s;
-}
-
-.nav-link i { width: 18px; text-align: center; }
-
-.nav-link:hover { background: #f1f5f9; color: #0ea5e9; }
-.nav-link.active { background: #e0f2fe; color: #0ea5e9; font-weight: 600; }
-
-.nav-divider { height: 1px; background: #e2e8f0; margin: 15px 10px; }
-
-.sidebar-footer { padding: 20px; border-top: 1px solid #e2e8f0; }
-.logout-btn { color: #ef4444; text-decoration: none; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; font-weight: 600; }
-.logout-btn:hover { background: #fef2f2; border-radius: 8px; padding: 8px; margin: -8px; }
-</style>
