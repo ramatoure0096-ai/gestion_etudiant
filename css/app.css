@@ -512,16 +512,19 @@ h3 { font-size: 1.15rem; }
 }
 .auth__aside {
     position: relative; overflow: hidden;
-    background: #1b1b2e url('../img/login-fond.png') center 30% / cover no-repeat;
+    /* photo en haut, sur toute la largeur (peu agrandie, donc nette), le reste en uni sombre */
+    background: #12122B url('../img/login-fond.jpg') top center / 100% auto no-repeat;
     color: #fff;
     padding: 48px 56px;
-    display: flex; flex-direction: column; justify-content: center;
+    display: flex; flex-direction: column; justify-content: flex-end;
 }
-/* voile sombre pour garder le texte lisible sur la photo */
+/* fondu de la photo vers le fond sombre, à la hauteur exacte de la photo */
 .auth__aside::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(12,12,30,.35) 0%, rgba(12,12,30,.55) 45%, rgba(12,12,30,.88) 100%);
+    content: ''; position: absolute; left: 0; right: 0; top: 0;
+    aspect-ratio: 474 / 315; pointer-events: none;
+    background: linear-gradient(180deg, rgba(18,18,43,.15) 0%, rgba(18,18,43,.35) 50%, #12122B 100%);
 }
+.auth__inner { padding-bottom: 40px; }
 .auth__inner { position: relative; z-index: 1; }
 .auth__visual {
     display: block; width: max-content;
