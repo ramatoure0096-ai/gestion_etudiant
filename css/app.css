@@ -32,8 +32,9 @@
     --surface:      #FFFFFF;
 
     /* Typo */
-    --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-    --font-body:    'Manrope', 'Segoe UI', system-ui, sans-serif;
+    /* Une seule famille pour tout le site */
+    --font-display: 'Inter Tight', 'Segoe UI', system-ui, sans-serif;
+    --font-body:    'Inter Tight', 'Segoe UI', system-ui, sans-serif;
 
     /* Formes */
     --radius:       14px;
@@ -62,14 +63,14 @@ a:hover { color: var(--brand-600); }
 
 h1, h2, h3, .display {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: .2px;
-    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
     color: var(--ink);
 }
-h1 { font-size: 2.1rem; }
-h2 { font-size: 1.45rem; }
-h3 { font-size: 1.15rem; }
+h1 { font-size: 1.85rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; }
 
 /* Bande tricolore — signature visuelle */
 .tricolore {
