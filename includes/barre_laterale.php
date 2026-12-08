@@ -23,12 +23,13 @@ $actif = function (string $page) use ($groupes, $current_page): string {
 };
 ?>
 <aside class="sidebar" id="sidebar">
-    <div class="tricolore"></div>
-
     <a href="dashboard.php" class="sidebar__brand" title="Tableau de bord">
-        <img src="img/logo-inptic.png" alt="INPTIC — Institut National de la Poste, des Technologies de l'Information et de la Communication">
+        <img src="img/logo-arobase.png" alt="Logo INPTIC">
+        <span>
+            <strong>INPTIC</strong>
+            <small>Gestion des absences</small>
+        </span>
     </a>
-    <div class="sidebar__app">Gestion des absences</div>
 
     <nav class="sidebar__nav">
         <span class="nav-label">Vue d'ensemble</span>
