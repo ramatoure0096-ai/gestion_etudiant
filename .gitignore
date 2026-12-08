@@ -1,0 +1,11 @@
+# Fichiers envoyés par les utilisateurs (photos étudiants)
+uploads/
+
+# Éditeur / système
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Config locale éventuelle
+includes/db.local.php
