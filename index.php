@@ -15,10 +15,10 @@ $modules = [
      'desc' => "Un dossier numérique unique pour chaque étudiant, de l'inscription à la fin du cursus.",
      'fonctions' => ['Création et gestion des dossiers étudiants', "Attribution automatique d'un matricule", "Filières, options et niveaux d'études", 'Recherche multicritère des étudiants', 'Mise à jour des informations administratives', 'Importation et exportation des données'],
      'profils' => 'administrateur, responsable de la scolarité.'],
-    ['id' => 'classes', 'icon' => 'fa-calendar-week', 'nom' => 'Classes & emplois du temps', 'sous' => 'Organisation pédagogique', 'etat' => 'soon',
-     'desc' => 'Organiser les classes, les matières et les salles, puis publier des emplois du temps clairs.',
+    ['id' => 'classes', 'icon' => 'fa-calendar-week', 'nom' => 'Classes & emplois du temps', 'sous' => 'Organisation pédagogique par département', 'etat' => 'soon',
+     'desc' => 'Organiser les classes, les matières et les salles. Chaque chef de département établit les emplois du temps de son département.',
      'fonctions' => ['Création et gestion des classes', 'Affectation des étudiants aux classes', "Unités d'enseignement (UE) et matières", 'Élaboration des emplois du temps', 'Affectation des salles de cours', 'Consultation et impression des emplois du temps'],
-     'profils' => 'responsable de la scolarité, enseignants (consultation).'],
+     'profils' => 'chefs de département (emplois du temps), responsable de la scolarité (classes), enseignants (consultation).'],
     ['id' => 'enseignants', 'icon' => 'fa-chalkboard-user', 'nom' => 'Enseignants', 'sous' => 'Gestion des enseignants', 'etat' => 'soon',
      'desc' => 'Suivre le corps enseignant, ses spécialités et ses charges horaires.',
      'fonctions' => ['Enregistrement des enseignants', 'Profils et spécialités', 'Affectation aux matières et aux classes', 'Consultation des charges horaires', 'Historique des enseignements dispensés'],
@@ -39,7 +39,8 @@ $modules = [
 
 $profils = [
     ['fa-user-shield', 'Administrateur', ["Gestion complète de l'application", 'Gestion des utilisateurs et des droits d\'accès']],
-    ['fa-user-tie', 'Responsable de la scolarité', ['Gestion des inscriptions', 'Gestion des classes', 'Gestion des emplois du temps', 'Production des rapports académiques']],
+    ['fa-user-tie', 'Responsable de la scolarité', ['Gestion des inscriptions', 'Gestion des classes', 'Production des rapports académiques']],
+    ['fa-sitemap', 'Chef de département', ['Élaboration des emplois du temps de son département', 'Accès limité aux classes de son département']],
     ['fa-chalkboard-user', 'Enseignant', ['Consultation des classes attribuées', 'Saisie et modification des notes']],
     ['fa-building-columns', 'Direction', ['Consultation des statistiques académiques', 'Validation des bulletins']],
 ];
@@ -131,7 +132,7 @@ $poles = [
             </div>
             <div class="hero2__trust reveal" style="--d:.32s">
                 <div><b>6 modules</b>de l'inscription au bulletin</div>
-                <div><b>4 profils</b>chacun ses droits</div>
+                <div><b>5 profils</b>chacun ses droits</div>
                 <div><b>Responsive</b>ordinateur, tablette, mobile</div>
             </div>
         </div>
@@ -375,11 +376,15 @@ $poles = [
         <div class="faq">
             <details class="reveal" open>
                 <summary>Qui peut se connecter à la plateforme ?</summary>
-                <div class="ans">Le personnel de l'INPTIC disposant d'identifiants fournis par l'administration. Aujourd'hui, l'accès est ouvert au surveillant général et aux responsables de filière ; les profils administrateur, responsable de la scolarité, enseignant et direction sont prévus.</div>
+                <div class="ans">Le personnel de l'INPTIC disposant d'identifiants fournis par l'administration. Aujourd'hui, l'accès est ouvert au surveillant général et aux responsables de filière ; les profils administrateur, responsable de la scolarité, chef de département, enseignant et direction sont prévus.</div>
             </details>
             <details class="reveal">
                 <summary>Quels modules sont déjà utilisables ?</summary>
                 <div class="ans">Le suivi des absences est en service, ainsi que la gestion des dossiers étudiants (inscription, modification, consultation). Les classes et emplois du temps, les enseignants, les notes et les bulletins sont prévus : leur état est indiqué dans la <a href="#modules">liste des modules</a>.</div>
+            </details>
+            <details class="reveal">
+                <summary>Qui établit les emplois du temps ?</summary>
+                <div class="ans">L'INPTIC est organisé en départements. Chaque chef de département établit les emplois du temps de son département et ne voit que ses propres classes.</div>
             </details>
             <details class="reveal">
                 <summary>Faut-il installer un logiciel ?</summary>
