@@ -26,9 +26,9 @@ $erreur = isset($_GET['error']) ? ($erreurs[$_GET['error']] ?? $erreurs['identif
 <body>
 <div class="auth">
     <aside class="auth__aside">
-        <div class="tricolore"></div>
-        <div style="position:relative; z-index:1">
-            <span class="eyebrow" style="color:rgba(255,255,255,.7)">Espace administration</span>
+        <div class="auth__inner">
+            <img src="img/logo-arobase.png?v=2" alt="" class="auth__visual">
+            <span class="eyebrow">Espace administration</span>
             <h2>Le suivi de l'assiduité, <em>clair</em> et à jour.</h2>
             <p>Saisissez les absences, suivez chaque filière et repérez les étudiants en difficulté avant qu'il ne soit trop tard.</p>
             <ul class="auth__points">
@@ -42,7 +42,10 @@ $erreur = isset($_GET['error']) ? ($erreurs[$_GET['error']] ?? $erreurs['identif
 
     <main class="auth__main">
         <div class="auth__form">
-            <a href="index.php"><img src="img/logo-inptic.png" alt="INPTIC" class="auth__logo"></a>
+            <a href="index.php" class="auth__brand" title="Retour au site">
+                <img src="img/logo-arobase.png?v=2" alt="Logo INPTIC">
+                <span><strong>INPTIC</strong><small>Gestion des absences</small></span>
+            </a>
             <h1>Connexion</h1>
             <p>Accès réservé au personnel administratif.</p>
 
@@ -68,13 +71,31 @@ $erreur = isset($_GET['error']) ? ($erreurs[$_GET['error']] ?? $erreurs['identif
                             <i class="fas fa-eye"></i>
                         </button>
                     </div>
+                    <div class="caps-warn" id="caps-warn"><i class="fas fa-triangle-exclamation"></i> Majuscules activées</div>
                 </div>
-                <button type="submit" class="btn btn--primary btn--block">Se connecter <i class="fas fa-arrow-right"></i></button>
+                <button type="submit" class="btn btn--primary btn--block" id="btn-login">Se connecter <i class="fas fa-arrow-right"></i></button>
             </form>
 
             <a href="index.php" class="auth__back"><i class="fas fa-arrow-left"></i> Retour au site</a>
         </div>
     </main>
 </div>
+<script>
+// Avertit si la touche Majuscules est activée, et indique le chargement à l'envoi
+(function () {
+    var pw = document.getElementById('password'), warn = document.getElementById('caps-warn');
+    ['keydown', 'keyup'].forEach(function (t) {
+        pw.addEventListener(t, function (e) {
+            if (e.getModifierState) warn.classList.toggle('is-on', e.getModifierState('CapsLock'));
+        });
+    });
+    pw.addEventListener('blur', function () { warn.classList.remove('is-on'); });
+    document.querySelector('.auth form').addEventListener('submit', function () {
+        var b = document.getElementById('btn-login');
+        b.classList.add('is-loading');
+        b.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Connexion…';
+    });
+})();
+</script>
 </body>
 </html>
