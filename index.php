@@ -58,7 +58,7 @@ $poles = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INPTIC · Plateforme de gestion de la scolarité et des notes</title>
     <meta name="description" content="Plateforme numérique de l'INPTIC (Libreville) pour centraliser les inscriptions, les emplois du temps, les enseignants, les notes, les bulletins et l'assiduité.">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#1A16CF">
     <link rel="icon" type="image/png" href="img/logo-arobase.png?v=2">
     <link rel="apple-touch-icon" href="img/logo-arobase.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,15 +95,14 @@ $poles = [
 <main>
 <!-- ═════════════ HERO ═════════════ -->
 <header class="h-hero">
-    <div class="h-wrap">
-        <div class="h-frame h-hero__frame">
-            <img class="h-blob h-blob--l" src="img/logo-arobase.png?v=2" alt="" data-depth="26" aria-hidden="true">
+    <div class="h-hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
+    <img class="h-blob h-blob--l" src="img/logo-arobase.png?v=2" alt="" data-depth="26" aria-hidden="true">
             <img class="h-blob h-blob--r" src="img/logo-arobase.png?v=2" alt="" data-depth="-22" aria-hidden="true">
-
+    <div class="h-wrap h-hero__in">
             <span class="h-tag h-rise" style="--i:0"><span class="h-tag__dot"></span> Plateforme de scolarité · INPTIC</span>
             <h1 class="h-hero__title">
                 <span class="h-line"><span class="h-rise" style="--i:1">La scolarité de l'INPTIC,</span></span>
-                <span class="h-line"><span class="h-rise" style="--i:2">simple et centralisée</span></span>
+                <span class="h-line"><span class="h-rise" style="--i:2"><span class="h-mark">simple</span> et <span class="h-blue">centralisée</span></span></span>
             </h1>
             <p class="h-hero__lead h-rise" style="--i:3">
                 Inscriptions, emplois du temps, enseignants, notes, bulletins et assiduité :
@@ -122,14 +121,12 @@ $poles = [
                 <span>Initial 1</span>
                 <span>Initial 2</span>
             </div>
-        </div>
     </div>
 </header>
 
 <!-- ═════════════ PHRASE D'INTRODUCTION (mots qui s'allument au défilement) ═════════════ -->
-<section class="h-sec">
-    <div class="h-wrap">
-        <div class="h-frame h-statement">
+<section class="h-band h-band--soft h-statement">
+    <div class="h-wrap h-statement__in">
             <div class="h-mini h-mini--a reveal" aria-hidden="true">
                 <small>Nouveau dossier</small>
                 <b>INP-2026-0154</b>
@@ -157,12 +154,11 @@ $poles = [
                 présence à l'INPTIC.
             </p>
             <p class="h-statement__note">Effectif enregistré aujourd'hui dans la plateforme.</p>
-        </div>
     </div>
 </section>
 
 <!-- ═════════════ MODULES (grille de cartes) ═════════════ -->
-<section class="h-sec" id="modules">
+<section class="h-band" id="modules">
     <div class="h-wrap">
         <div class="h-head reveal">
             <span class="h-eyebrow">Fonctionnalités</span>
@@ -226,9 +222,9 @@ $poles = [
 </section>
 
 <!-- ═════════════ PROFILS (liste numérotée) ═════════════ -->
-<section class="h-sec" id="profils">
-    <div class="h-wrap">
-        <div class="h-frame h-frame--pad">
+<section class="h-band h-band--blue" id="profils">
+    <img class="h-blob h-blob--prof" src="img/logo-arobase.png?v=2" alt="" aria-hidden="true">
+    <div class="h-wrap h-profils">
             <div class="h-head h-head--left reveal">
                 <span class="h-eyebrow">Profils utilisateurs</span>
                 <h2>Chacun voit ce qui le concerne</h2>
@@ -245,14 +241,12 @@ $poles = [
                 </li>
                 <?php endforeach; ?>
             </ol>
-        </div>
     </div>
 </section>
 
 <!-- ═════════════ CHIFFRES CLÉS ═════════════ -->
-<section class="h-sec" id="chiffres">
-    <div class="h-wrap">
-        <div class="h-frame h-metrics">
+<section class="h-band h-metrics" id="chiffres">
+    <div class="h-wrap h-metrics__in">
             <div class="h-ring-badge reveal" aria-hidden="true">
                 <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="bg"/><circle cx="18" cy="18" r="15" class="fg" style="--p:26"/></svg>
                 <small>26 %<br>admis</small>
@@ -272,14 +266,12 @@ $poles = [
                 <div class="h-kpi reveal" style="--d:.24s"><b><span data-count="5">0</span> Mds</b><span>de FCFA prévus par la convention avec l'ARCEP</span></div>
             </div>
             <p class="h-note">Sources : Gabon Media Time (août 2026), Gabonreview (juin 2026).</p>
-        </div>
     </div>
 </section>
 
 <!-- ═════════════ SÉCURITÉ & INSTITUT ═════════════ -->
-<section class="h-sec" id="securite">
-    <div class="h-wrap h-split">
-        <div class="h-frame h-frame--pad reveal">
+<section class="h-band h-band--soft h-split" id="securite">
+        <div class="h-split__text reveal">
             <span class="h-eyebrow">Sécurité et accès</span>
             <h2 class="h-h2">Des données académiques protégées</h2>
             <ul class="h-checks">
@@ -295,11 +287,9 @@ $poles = [
                 <span><i class="fas fa-mobile-screen-button"></i> Smartphone</span>
             </div>
         </div>
-        <div class="h-frame h-institut reveal" id="institut" style="--d:.1s">
-            <div class="h-institut__photo">
-                <img src="img/login-fond.jpg" alt="Étudiants de l'INPTIC en salle de cours">
-            </div>
-            <div class="h-frame--pad">
+        <div class="h-institut" id="institut">
+            <img class="h-institut__photo" src="img/login-fond.jpg" alt="Étudiants de l'INPTIC en salle de cours">
+            <div class="h-institut__text reveal">
                 <span class="h-eyebrow">L'institut</span>
                 <h2 class="h-h2">Le pôle public des métiers du numérique au Gabon</h2>
                 <p class="h-p">Établissement public d'enseignement supérieur à Libreville, quartier Gros-Bouquet. L'INPTIC est organisé en départements, chacun dirigé par un chef de département.</p>
@@ -309,18 +299,17 @@ $poles = [
                 </blockquote>
             </div>
         </div>
-    </div>
 </section>
 
 <!-- ═════════════ FORMATIONS (liste numérotée dépliable) ═════════════ -->
-<section class="h-sec" id="formations">
+<section class="h-band" id="formations">
     <div class="h-wrap">
         <div class="h-head reveal">
             <span class="h-eyebrow">Formations</span>
             <h2>Quatre pôles,<br>une dizaine de parcours</h2>
             <p>Admission sur concours, après un baccalauréat scientifique ou STI.</p>
         </div>
-        <div class="h-frame h-acc">
+        <div class="h-acc">
             <?php foreach ($poles as $i => [$icon, $nom, $sous, $parcours, $badge]): ?>
             <details class="h-acc__item reveal" <?= $i === 0 ? 'open' : '' ?>>
                 <summary>
@@ -342,7 +331,7 @@ $poles = [
 </section>
 
 <!-- ═════════════ FAQ ═════════════ -->
-<section class="h-sec" id="faq">
+<section class="h-band h-band--soft" id="faq">
     <div class="h-wrap h-faq">
         <div class="h-head h-head--left reveal">
             <span class="h-eyebrow">Questions fréquentes</span>
@@ -375,14 +364,12 @@ $poles = [
 </section>
 
 <!-- ═════════════ APPEL À L'ACTION ═════════════ -->
-<section class="h-sec">
-    <div class="h-wrap">
-        <div class="h-cta reveal">
-            <img class="h-blob h-blob--cta" src="img/logo-arobase.png?v=2" alt="" aria-hidden="true">
+<section class="h-band h-cta">
+    <img class="h-blob h-blob--cta" src="img/logo-arobase.png?v=2" alt="" aria-hidden="true">
+    <div class="h-wrap h-cta__in reveal">
             <h2>Vous faites partie du personnel de l'INPTIC ?</h2>
             <p>Connectez-vous avec vos identifiants pour accéder à votre espace.</p>
-            <a href="login.php" class="h-btn h-btn--white">Se connecter <i class="fas fa-arrow-right"></i></a>
-        </div>
+            <a href="login.php" class="h-btn h-btn--yellow">Se connecter <i class="fas fa-arrow-right"></i></a>
     </div>
 </section>
 </main>
